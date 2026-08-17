@@ -1,0 +1,2 @@
+short a = 1209s
+short* b = &a

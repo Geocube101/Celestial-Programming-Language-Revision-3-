@@ -1,0 +1,391 @@
+Keywords:
+	break - Exits the current loop
+		SYNTAX break [n]
+			Exits the current loop and outer n-1 loops
+
+	celasm - Allows injection of raw bytecode into the file (disabled if "secure" compiler flag is set)
+		SYNTAX: celasm <args...>
+			"args" must be a list of space delimited arguments containing either a non-functional variable name or constexpr value
+			convertible to an integer-like or floating point
+
+	class - Creates a new class scope
+		SYNTAX: <class_qualifiers> [template] [container<typenames...>|iterator] class <class_name>|[<class_aliases>...] [: <super>|[<super>,[supers...]]] <class_scope>
+
+	constraint - Applies a constraint to template class or container class template types
+		SYNTAX: constraint : <constexpr_expression>
+
+	destroy - Unlinks a name from its virtual address, calls any destructors, and frees the associated memory if applicable
+		SYNTAX: destroy <identifier> [destructor_args...]
+
+	delete - Frees a heap allocated variable, calling any destructors
+		SYNTAX: delete <identifier> [destructor_args...]
+		SYNTAX: delete[] <identifier> [destructor_args...]
+
+	else - Executes its scope if the preceeding if is false
+		SYNTYAX: else [if (<condition>)] <line | scope>
+
+	enum - Creates an enum
+		SYNTAX: [access_qualifiers] enum <enum_name> [: <type>] { ... }
+
+	false - Boolean keyword expression (decays to 0)
+		SYNTAX: ... false
+
+	forward		-
+	hold		- 
+
+	if - Conditional expression, executes it's scope if true
+		SYNTAX: if (<condition>) <line | scope>
+
+	import - Imports a module into the program
+		SYNTAX: import [dynamic|static] <path>
+			if dynamic, library will be compiled but bytecode imported at runtime
+			if static, library will be compiled and bytecode baked into program at linktime
+
+	lock - Marks a segment of code as critical, all entries are synchronized with a mutex lock
+		SYNTAX: lock(<mutex|semaphore|monitor>) <line | scope>
+
+	namespace - Creates a new namespace scope
+		SYNTAX: <access_qualifiers> namespace <scope>
+
+	new - Allocates a variable or variable array on the heap
+		SYNTAX: new <typename>(args...)
+		SYNTAX: new[] <typename>(args...)
+
+	null - Keyword expression; sets the internal reference pointer to 0x00000000 (applicable for "autoref" variables, decays to 0 for all other variables)
+		SYNTAX: ... null
+
+	nullptr - Keyword expression; sets the internal pointer to 0x00000000 (only applicable for pointer variables)
+		SYNTAX: ... nullptr
+
+	operator - Allows overloading or direct calling of operator functions
+		SYNTAX: ... <expression>operator<operator>[(<args...>)] | <qualifiers><operator>([params...])
+
+	return - Returns from the current scope to next higher scope
+		SYNTAX return [value]
+			If the scope returns a non-void value, then [value] is required
+
+	true - Boolean keyword expression (decays to 1)
+		SYNTAX: ... true
+
+	typedef - Given a typename, sets an alias for it
+		SYNTAX: typedef <alias> : <typename>
+
+	void - Indicating a void value (only applicable for function or method return types or as a pointer type)
+		SYNTAX void<*|function_def> ...
+
+	yield - Yields from the current scope to next higher scope
+		SYNTAX yield [value]
+			If the scope returns a non-void value, then [value] is required
+
+Qualifiers:
+	Type Qualifiers:
+		atomic		- Adds extra mutex locks to ensure all operations on this identifier are atomic
+		autoref		- Makes a reference-count based reference variable of a specified type (converts implicitly to its C reference type; must be the last qualifier)
+		concurrent	- Adds extra mutex locks to ensure all access operations on this collection are atomic
+		const		- For namespaces: prevents extension of this namespace; For variables: prevents any direct reassingment of the memory, elements can still be modified, attributes cannot be modified
+		constexpr	- For expressions: Evaluates the expression at compile-time, it is an error for non-compile-time constant expressions to be marked with this keyword
+		explicit	- For castor functions: prevents compiler from implicitly calling this function during cast
+		immute		- For containers: prevents modifying any element of a container
+		prefix		- For operator functions: Specifies this unary operator is a prefix operator, mutually exclusive with "postfix"
+		positive	- For integer variables: Variable will be marked as an always positive unsigned number
+		postfix		- For operator functions: Specifies this unary operator is a postfix operator, mutually exclusive with "prefix"
+		negative	- For integer variables: Variable will be marked as an always negative unsigned number
+		readonly	- For variables: Address pointed to by this identifier is readonly until variable's EOL, any attempt to write will duplicate memory and identifier (within scope) and update duplicated memory
+		reserved	- Markes a variable, class, namespace, or function to use C# method of enforcing access qualifiers
+		signed		- For integer variables: Variable will be marked as a two's complement number
+		static		- For class-bound variables: binds this identifier to the class instead of the class instance
+		unsigned	- For integer variables: Variable will be marked as a standard unsigned binary number
+		virtual		- For methods: Marks this method as virtual
+
+	Access Qualifiers:
+		public		- Allows access to identifier in all scopes
+		protected	- For classes: restricts identifier access to inheritors of this class
+		private		- For classes and namespaces: restricts identifier access to this class or namespace
+		filed		- Restricts identifier access to scopes within current file
+		packaged	- Restricts identifier access to scopes within all files in current directory
+		scoped		- For classes and namespaces: restricts identifier access to nested classes or namespaces
+
+	Class Qualifiers:
+		container	- Marks the class as a container class
+		dynamic		- Marks the class as a dynamic class
+		iterator	- Marks the class as an iterator class
+		partial		- Allows class to be appended to after initial definition
+		static		- Marks the class as a static class
+		template	- Marks the class as a template class
+
+Operators:
+	operator=(a, b)			- Assignment operator
+
+	operator**=(a, b)		- Augmented exponentiation operator
+	operator*=(a, b)		- Augmented multiplication operator
+	operator/=(a, b)		- Augmented division operator
+	operator+=(a, b)		- Augmented addition operator
+	operator-=(a, b)		- Augmented subtraction operator
+
+	operator&=(a, b)		- Augmented bitwise AND operator
+	operator|=(a, b)		- Augmented bitwise OR operator
+	operator^=(a, b)		- Augmented bitwise XOR operator
+
+	operator<<=(a, b)		- Augmented left bitshift operator
+	operator>>=(a, b)		- Augmented right bitshift operator
+
+	operator!(a)		- Factorial operator
+	operator**(a, b)	- Exponentiation operator
+	operator*(a, b)		- Multiplication operator
+	operator/(a, b)		- Division operator
+	operator+(a, b)		- Addition operator
+	operator-(a, b)		- Subtraction operator
+
+	operator*(b)			- Dereference operator
+	operator()(a, args...)	- Call operator
+	operator&(b)			- Reference operator
+	
+	operator~(b)			- Bitwise NOT
+	operator~(a)			- Augmented Bitwise NOT
+	operator&(a, b)			- Bitwise AND
+	operator|(a, b)			- Bitwise OR
+	operator^(a, b)			- Bitwise XOR
+
+	operator<<(a, b)		- Left bitshift operator
+	operator>>(a, b)		- Right bitshift operator
+	
+	operator!(b)			- Boolean NOT
+	operator&&(a, b)		- Boolean AND
+	operator||(a, b)		- Boolean OR
+
+	operator==(a, b)		- Equality operator
+	operator===(a, b)		- Identity operator
+	operator!=(a, b)		- Inverse equality operator
+	operator<=>(a, b)		- Ordering operators
+
+	operator[](a, b)		- Subscript operator
+	operator[>(a, b)		- Subscript get operator
+	operator<](a, b)		- Subscript set operator
+	operator?](a, b)		- Subscript del operator
+
+	operator.(a, b)			- Attribute operator
+	operator?.(a, b)		- Nullable Attribute operator
+
+	operator??(a, b)		- C# coalescing operator
+	operator??=(a, b)		- C# Augmented coalescing operator
+
+	operator BEGIN	- Returns the "begin" of the iterator for this instance
+	operator END	- Returns the "end" of the iterator for this instance
+	operator ITER	- Returns the iterator for this instance
+
+	explicit operator REPR	- Representation operator (called during "print" function)
+	explicit operator HASH	- Returns the hash code for this instance
+
+	explicit operator ENCODE		- Returns this instance serialized to bytes
+	explicit static operator DECODE	- Returns this instance serialized from bytes
+	
+
+Primitive Types:
+	bool		- 1 bit; unsigned; displays true or false
+	bit			- 1 bit; unsigned; displays 0 or 1
+	char		- 8 bits; unsigned; displays ascii value
+	byte		- 8 bits; unsigned; displays hexadecimal value
+	tiny		- 8 bits; signed; displays decimal value
+	wchar		- 16 bits; unsigned; displays unicode value
+	wbyte		- 16 bits; unsigned; displays hexadecimal value
+	short		- 16 bits; signed; displays decimal value
+	medium		- 24 bits; signed; displays decimal value
+	color		- 24 bits; unsigned; displays hexadecimal value
+	int			- 32 bits; signed; displays decimal value
+	float		- 32 bits; floating; displays decimal value
+	address		- 64 bits; unsigned; displays hexadecimal value
+	long		- 64 bits; signed; displays decimal value
+	double		- 64 bits; floating; displays decimal value
+	extreme		- 128 bits; signed; displays decimal value
+	quadruple	- 128 bits; floating; displays decimal value
+
+Builtin Types:
+	string			- container<char>
+
+	wstring			- container<wchar>
+
+	bstring			- container<byte>
+
+	wbstring		- container<wbyte>
+
+	array<T...>		- container<T>
+
+	map<K...;V...>	- container<K;V>
+
+	Stream			- class
+
+	FileStream(Stream)
+
+	StringStream(Stream)
+
+	ByteStream(Stream)
+
+
+Builtin Functions:
+	void print(const objects&..., string sep=' ', string end='\n')
+		- Prints objects to stdout
+		- Exceptions:
+			CorruptError: If the class pointed to by one of the arguments is NULL
+
+	const address id(? object)
+		- Returns the real address of a storable identifier
+		- Exceptions:
+			TypeError: If the object is not storable
+
+	void* memalloc(unsigned long size)
+		- Allocates "size" bits on the heap
+		- Returns:
+			void* if size > 0
+			nullptr if size == 0
+
+	void memfree(void* ptr)
+		- Frees block pointed to by "ptr"
+		- Exceptions:
+			InvalidPointerException: If "ptr" is not allocated
+
+	void memdump(const string& file_path, bool bytes = false)
+		- Prints the memory of the stack, heap, and cache to a file at "file_path"
+			Prints as hexadecimal byte if "bytes" else individual bits
+
+	void memdump(const FileStream& file, bool bytes = false)
+		- Prints the memory of the stack, heap, and cache to "file"
+			Prints as hexadecimal byte if "bytes" else individual bits
+
+	void* memrealloc(void* ptr, unsigned long new_size)
+		- Modifies the size of the block pointed to by "ptr" to "size" in bits; Deallocates "ptr" if "new_size" == 0; Allocates new pointer if "ptr" == nullptr
+		- Returns:
+			void* if "new_size" > 0 else nullptr
+		- Exceptions:
+			InvalidPointerException: If "ptr" is not allocated
+
+	void memset(void* ptr, bit value, unsigned long size)
+		- Sets "size" bits at "ptr" to "value"
+		- Exceptions:
+			NullPointerException: If "ptr" == nullptr
+			InvalidPointerException: If "ptr" is not allocated
+			BufferOverflowException: If "size" is greater than the size of the block pointed to by "ptr"
+
+	const unsigned long sizeof(? object)
+		- Returns the size (in bits) of a storable identifier
+		- Exceptions:
+			TypeError: If the object is not storable
+			CorruptError: If the class pointed to by "object" is NULL
+
+	const class typeof(? object)
+		- Returns the type of an object
+		- Exceptions:
+			CorruptError: If the class pointed to by "object" is NULL
+
+	constexpr address vid(? object)
+		- Returns the virtual address of a storable identifier
+		- Exceptions:
+			TypeError: If the object is not storable
+
+
+Function Declarations:
+	Function or static method:
+		[return_type_qualifier...] <return_type> <function_name> ([parameter_declaration...]) [priority=<prty>] { [statement...|expression...] }
+
+	Non-static method
+		[return_type_qualifier...] <return_type> <function_name> ([qualifiers...] instance&[ name], [parameter_declaration...]) [priority=<prty>] { [statement...|expression...] }
+
+	Operator (inside class def)
+		[return_type_qualifier...] <return_type> operator<operator> ([qualifiers...] instance&[ name], [parameter_declaration...]) [priority=<prty>] { [statement...|expression...] }
+
+	Operator (outside class def)
+		[return_type_qualifier...] <return_type> operator<operator> (<parameter_declaration>, [parameter_declaration...]) [priority=<prty>] { [statement...|expression...] }
+
+	Castor (inside class def)
+		[return_type_qualifier...] <return_type> operator<target_type> ([qualifiers...] instance&[ name], [parameter_declaration...]) [priority=<prty>] { [statement...|expression...] }
+
+	Castor (outside class def)
+		[return_type_qualifier...] <return_type> operator<target_type> (<parameter_declaration>, [parameter_declaration...]) [priority=<prty>] { [statement...|expression...] }
+
+	Constructor
+		<class_name>(instance&[ name], [parameter_declaration...]) [priority=<prty>] { [statement...|expression...] }
+
+	Destructor
+		~<class_name>(instance&[ name], [parameter_declaration...]) [priority=<prty>] { [statement...|expression...] }
+
+
+Additional Class Types:
+	Static Class:
+		Does not apply to iterator classes, container classes or dynamic classes
+		Attributes:
+			Has no constructor, destructor, or instance methods
+			All attributes and properties are implicitly static though explicit declaration is allowed
+
+	Dynamic Class:
+		Does not apply to static classes or iterator classes
+		Attributes:
+			Allows addition of new class methods and attributes after inital declaration; After each modification, a copy of the class is stored to preserve older instances
+			Instances may extend their attributes locally, a copy of the class will be made specifically for said instance
+
+	Iterator Class:
+		Does not apply to container classes or static classes
+		Special class handling container iterators
+		Attributes:
+			Must have either an "operator+", "prefix operator++", or a "postfix operator++" that takes one reference to this class's instance; Cannot be explicit
+			Must have either an "operator-", "prefix operator--", or a "postfix operator--" that takes one reference to this class's instance; Cannot be explicit
+			Mast have an "operator*" that takes one reference to this class's instance and returns the object at this iterators position; Cannot be explicit
+			Must have an "operator==" or an "operator!=" returning whether this iterator instance is equal to another iterator instance; Cannot be explicit
+			For efficiency but not required, an "operator[]" or an "operator [>" that takes a reference to this instance and an integer value, returning an iterator moved to the position specified by the integer argument
+
+	Template Class:
+		Does not apply to container classes or static classes
+		Attributes:
+			Template typenames are specified in a triangle bracket comma separated list following the class name(s): template class MyClass<T>
+			Allowed templates specified using "constrain" keyword
+			Default typenames are allowed: template class MyClass<T=int>
+
+
+	Container Class:
+		Does not apply to template classes, static classes or iterator classes
+		Special template class handling container-type data structures
+		Attributes:
+			Must have either an "operator ITER", or both an "operator BEGIN" and "operator END"; Cannot be explicit
+			Template typenames are specified in a triangle bracket comma separated list following the class name(s): container class MyClass<T>
+			Allowed templates specified using "constrain" keyword
+			Typenames can be replaced with actual types to prevent specialization
+			Default typenames are allowed: template class MyClass<T=int>
+
+
+Throwables:
+	"Error":
+		Cannot be caught or handled (indicates unfixable error)
+
+	"Exception":
+		Catchable by user
+
+
+Execution Flow:<class_qualifiers> dynamic class <class_name>|[<class_aliases>...] [: <super>|[<super>,[supers...]]] <class_scope>
+	
+
+Stack Layout:
+	PROGRAM_START:
+		STATIC_MEMORY:
+			For all static-declared variables
+
+		CONSTANT_STATIC_MEMORY:
+			For static-declared C-style strings and constant variables
+
+		AUTOREF_MEMORY:
+			For 'autoref' declared GC variables
+
+		<STACK_FRAME>
+			META_MEMORY:
+				For stack management data (return addresses, stack frame, etc...)
+				
+				SIZE	(UI64) - The size of this stack frame in bytes
+				RETURN	(UI64) - The instruction position of the calling stack frame
+				OFFSET	(UI64) - The instruction pointer offset to start execution at for yeild/generator-like functions
+				CLEAN	(UI64) - The instruction position of this stack frame's memory deinitializers and finializers
+
+			CONSTANT_MEMORY:
+				For C-style strings and constant variables
+
+			AUTOREF_MEMORY:
+				For 'autoref' declared GC variables
+
+			SCOPE_MEMORY:
+				For all scope local variables
